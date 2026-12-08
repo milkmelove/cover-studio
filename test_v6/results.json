@@ -1,0 +1,435 @@
+{
+  "log": {
+    "unit": {
+      "fonts": {
+        "anton": 518,
+        "sans": 748,
+        "fjalla": 607,
+        "russo": 895,
+        "staat": 552
+      },
+      "classic_headline_top": "all 6 synthetic cases pass",
+      "rank_treatments": "all 5 preference cases pass",
+      "face_penalty": "all 7 synthetic cases pass"
+    },
+    "runs": {
+      "mixed-face": {
+        "headline": "44 BOOKS. 14 WERE WORTH IT.",
+        "reason": "Frame at 2.05s scored 89.8/100 \u2014 sharp (lap var 199.7); well exposed (mean 116.5); strong contrast; right after a scene change; clean bottom band; face clear above the type. Classic \u2014 flat type, heavy scrim, your approved look. Anton fits it biggest (200px). Headline bottom \u2014 the face stays clear above the type.",
+        "scrim": null,
+        "covers": [
+          {
+            "t": 2.05,
+            "score": 89.8,
+            "treatment": "classic",
+            "font": "anton",
+            "face": [
+              {
+                "x": 0.219,
+                "y": 0.315,
+                "w": 0.463,
+                "h": 0.258,
+                "confidence": 0.84
+              }
+            ],
+            "faceCount": 1,
+            "faceInBand": false,
+            "facePenalty": 0,
+            "headTop": 1141,
+            "headBottom": 1513
+          },
+          {
+            "t": 5.05,
+            "score": 86.9,
+            "treatment": "desert",
+            "font": "fjalla",
+            "face": [
+              {
+                "x": 0.281,
+                "y": 0.313,
+                "w": 0.469,
+                "h": 0.264,
+                "confidence": 0.82
+              }
+            ],
+            "faceCount": 1,
+            "faceInBand": false,
+            "facePenalty": 0,
+            "headTop": 876,
+            "headBottom": 1560
+          },
+          {
+            "t": 7.05,
+            "score": 54.9,
+            "treatment": "matched",
+            "font": "anton",
+            "face": [
+              {
+                "x": 0.231,
+                "y": 0.712,
+                "w": 0.5,
+                "h": 0.281,
+                "confidence": 0.94
+              }
+            ],
+            "faceCount": 1,
+            "faceInBand": true,
+            "facePenalty": 30,
+            "headTop": 876,
+            "headBottom": 1560
+          }
+        ],
+        "alts": [
+          "#2 \u00b7 DESERT \u00b7 FJALLA ONE \u00b7 BOTTOM | Score 86.9/100 \u00b7 frame at 5.05s",
+          "#3 \u00b7 MATCHED \u00b7 ANTON \u00b7 BOTTOM | Score 54.9/100 \u00b7 frame at 7.05s"
+        ],
+        "framesChecked": 10,
+        "framesTotal": 10,
+        "framesInBand": 4,
+        "avoidance": {
+          "bestT": 2.05,
+          "lowHalfFlagged": 4
+        }
+      },
+      "desk-44": {
+        "headline": "44 BOOKS. 14 WERE WORTH IT.",
+        "reason": "Frame at 2.05s scored 89.1/100 \u2014 sharp (lap var 188.1); well exposed (mean 116.6); strong contrast; right after a scene change; clean bottom band; face clear above the type. Classic \u2014 flat type, heavy scrim, your approved look. Anton fits it biggest (200px). Headline bottom \u2014 the face stays clear above the type.",
+        "scrim": {
+          "topRaw": 222.50099999999998,
+          "topCover": 222.50099999999998,
+          "botRaw": 85.467,
+          "botCover": 13.113999999999999
+        },
+        "covers": [
+          {
+            "t": 2.05,
+            "score": 89.1,
+            "treatment": "classic",
+            "font": "anton",
+            "face": [
+              {
+                "x": 0.234,
+                "y": 0.316,
+                "w": 0.453,
+                "h": 0.255,
+                "confidence": 0.87
+              }
+            ],
+            "faceCount": 1,
+            "faceInBand": false,
+            "facePenalty": 0,
+            "headTop": 1137,
+            "headBottom": 1509
+          },
+          {
+            "t": 8.05,
+            "score": 87.7,
+            "treatment": "desert",
+            "font": "fjalla",
+            "face": [
+              {
+                "x": 0.216,
+                "y": 0.315,
+                "w": 0.497,
+                "h": 0.279,
+                "confidence": 0.92
+              }
+            ],
+            "faceCount": 1,
+            "faceInBand": false,
+            "facePenalty": 0,
+            "headTop": 876,
+            "headBottom": 1560
+          },
+          {
+            "t": 23.05,
+            "score": 87.3,
+            "treatment": "matched",
+            "font": "anton",
+            "face": [
+              {
+                "x": 0.247,
+                "y": 0.332,
+                "w": 0.438,
+                "h": 0.246,
+                "confidence": 0.86
+              }
+            ],
+            "faceCount": 1,
+            "faceInBand": false,
+            "facePenalty": 0,
+            "headTop": 876,
+            "headBottom": 1560
+          }
+        ],
+        "alts": [
+          "#2 \u00b7 DESERT \u00b7 FJALLA ONE \u00b7 BOTTOM | Score 87.7/100 \u00b7 frame at 8.05s",
+          "#3 \u00b7 MATCHED \u00b7 ANTON \u00b7 BOTTOM | Score 87.3/100 \u00b7 frame at 23.05s"
+        ],
+        "framesChecked": 29,
+        "framesTotal": 29,
+        "framesInBand": 2
+      },
+      "desk-sleep": {
+        "headline": "I READ IN MY SLEEP.",
+        "reason": "Frame at 2.05s scored 89.1/100 \u2014 sharp (lap var 188.1); well exposed (mean 116.6); strong contrast; right after a scene change; clean bottom band; face clear above the type. Classic \u2014 flat type, heavy scrim, your approved look. Anton fits it biggest (200px). Headline bottom \u2014 the face stays clear above the type.",
+        "scrim": {
+          "topRaw": 222.50099999999998,
+          "topCover": 222.50099999999998,
+          "botRaw": 85.467,
+          "botCover": 13.113999999999999
+        },
+        "covers": [
+          {
+            "t": 2.05,
+            "score": 89.1,
+            "treatment": "classic",
+            "font": "anton",
+            "face": [
+              {
+                "x": 0.234,
+                "y": 0.316,
+                "w": 0.453,
+                "h": 0.255,
+                "confidence": 0.87
+              }
+            ],
+            "faceCount": 1,
+            "faceInBand": false,
+            "facePenalty": 0,
+            "headTop": 1230,
+            "headBottom": 1650
+          },
+          {
+            "t": 8.05,
+            "score": 87.7,
+            "treatment": "desert",
+            "font": "fjalla",
+            "face": [
+              {
+                "x": 0.216,
+                "y": 0.315,
+                "w": 0.497,
+                "h": 0.279,
+                "confidence": 0.92
+              }
+            ],
+            "faceCount": 1,
+            "faceInBand": false,
+            "facePenalty": 0,
+            "headTop": 1116,
+            "headBottom": 1560
+          },
+          {
+            "t": 23.05,
+            "score": 87.3,
+            "treatment": "matched",
+            "font": "russo",
+            "face": [
+              {
+                "x": 0.247,
+                "y": 0.332,
+                "w": 0.438,
+                "h": 0.246,
+                "confidence": 0.86
+              }
+            ],
+            "faceCount": 1,
+            "faceInBand": false,
+            "facePenalty": 0,
+            "headTop": 876,
+            "headBottom": 1560
+          }
+        ],
+        "alts": [
+          "#2 \u00b7 DESERT \u00b7 FJALLA ONE \u00b7 BOTTOM | Score 87.7/100 \u00b7 frame at 8.05s",
+          "#3 \u00b7 MATCHED \u00b7 RUSSO ONE \u00b7 BOTTOM | Score 87.3/100 \u00b7 frame at 23.05s"
+        ],
+        "framesChecked": 29,
+        "framesTotal": 29,
+        "framesInBand": 2
+      },
+      "monte-44": {
+        "headline": "44 BOOKS. 14 WERE WORTH IT.",
+        "reason": "Frame at 22.05s scored 94.4/100 \u2014 sharp (lap var 574); well exposed (mean 139); strong contrast; strong centre subject; right after a scene change; no face in frame. Classic \u2014 flat type, heavy scrim, your approved look. Anton fits it biggest (200px). Headline bottom \u2014 the face stays clear above the type.",
+        "scrim": {
+          "topRaw": 176.056,
+          "topCover": 176.056,
+          "botRaw": 70.207,
+          "botCover": 10.414
+        },
+        "covers": [
+          {
+            "t": 22.05,
+            "score": 94.4,
+            "treatment": "classic",
+            "font": "anton",
+            "face": [],
+            "faceCount": 0,
+            "faceInBand": false,
+            "facePenalty": 0,
+            "headTop": 1014,
+            "headBottom": 1650
+          },
+          {
+            "t": 20.05,
+            "score": 93.9,
+            "treatment": "desert",
+            "font": "fjalla",
+            "face": [
+              {
+                "x": 0.291,
+                "y": 0.322,
+                "w": 0.122,
+                "h": 0.069,
+                "confidence": 0.43
+              },
+              {
+                "x": 0.216,
+                "y": 0.316,
+                "w": 0.094,
+                "h": 0.053,
+                "confidence": 0.4
+              },
+              {
+                "x": 0.334,
+                "y": 0.313,
+                "w": 0.141,
+                "h": 0.077,
+                "confidence": 0.32
+              }
+            ],
+            "faceCount": 3,
+            "faceInBand": false,
+            "facePenalty": 0,
+            "headTop": 876,
+            "headBottom": 1560
+          },
+          {
+            "t": 37.05,
+            "score": 93.3,
+            "treatment": "matched",
+            "font": "anton",
+            "face": [
+              {
+                "x": 0.028,
+                "y": 0.193,
+                "w": 0.519,
+                "h": 0.292,
+                "confidence": 0.55
+              }
+            ],
+            "faceCount": 1,
+            "faceInBand": false,
+            "facePenalty": 0,
+            "headTop": 876,
+            "headBottom": 1560
+          }
+        ],
+        "alts": [
+          "#2 \u00b7 DESERT \u00b7 FJALLA ONE \u00b7 BOTTOM | Score 93.9/100 \u00b7 frame at 20.05s",
+          "#3 \u00b7 MATCHED \u00b7 ANTON \u00b7 BOTTOM | Score 93.3/100 \u00b7 frame at 37.05s"
+        ],
+        "framesChecked": 117,
+        "framesTotal": 117,
+        "framesInBand": 10
+      },
+      "monte-secret": {
+        "headline": "MY SECRET TO READING SO MANY BOOKS",
+        "reason": "Frame at 22.05s scored 94.4/100 \u2014 sharp (lap var 574); well exposed (mean 139); strong contrast; strong centre subject; right after a scene change; no face in frame. Classic \u2014 flat type, heavy scrim, your approved look. Anton fits it biggest (200px). Headline bottom \u2014 the face stays clear above the type.",
+        "scrim": {
+          "topRaw": 176.056,
+          "topCover": 176.056,
+          "botRaw": 70.207,
+          "botCover": 10.414
+        },
+        "covers": [
+          {
+            "t": 22.05,
+            "score": 94.4,
+            "treatment": "classic",
+            "font": "anton",
+            "face": [],
+            "faceCount": 0,
+            "faceInBand": false,
+            "facePenalty": 0,
+            "headTop": 1014,
+            "headBottom": 1650
+          },
+          {
+            "t": 20.05,
+            "score": 93.9,
+            "treatment": "desert",
+            "font": "staatliches",
+            "face": [
+              {
+                "x": 0.291,
+                "y": 0.322,
+                "w": 0.122,
+                "h": 0.069,
+                "confidence": 0.43
+              },
+              {
+                "x": 0.216,
+                "y": 0.316,
+                "w": 0.094,
+                "h": 0.053,
+                "confidence": 0.4
+              },
+              {
+                "x": 0.334,
+                "y": 0.313,
+                "w": 0.141,
+                "h": 0.077,
+                "confidence": 0.32
+              }
+            ],
+            "faceCount": 3,
+            "faceInBand": false,
+            "facePenalty": 0,
+            "headTop": 636,
+            "headBottom": 1560
+          },
+          {
+            "t": 37.05,
+            "score": 93.3,
+            "treatment": "matched",
+            "font": "staatliches",
+            "face": [
+              {
+                "x": 0.028,
+                "y": 0.193,
+                "w": 0.519,
+                "h": 0.292,
+                "confidence": 0.55
+              }
+            ],
+            "faceCount": 1,
+            "faceInBand": false,
+            "facePenalty": 0,
+            "headTop": 636,
+            "headBottom": 1560
+          }
+        ],
+        "alts": [
+          "#2 \u00b7 DESERT \u00b7 STAATLICHES \u00b7 BOTTOM | Score 93.9/100 \u00b7 frame at 20.05s",
+          "#3 \u00b7 MATCHED \u00b7 STAATLICHES \u00b7 BOTTOM | Score 93.3/100 \u00b7 frame at 37.05s"
+        ],
+        "framesChecked": 117,
+        "framesTotal": 117,
+        "framesInBand": 10
+      },
+      "swap": {
+        "before": "Frame at 22.05s scored 94.4/100 \u2014 sharp (lap var 574); well exposed (mean 139); strong contrast; strong centre subject; right after a scene change; no face in frame. Classic \u2014 flat type, heavy scrim, your approved look. Anton fits it biggest (200px). Headline bottom \u2014 the face stays clear above the type.",
+        "after": "Frame at 20.05s scored 93.9/100 \u2014 sharp (lap var 385.9); well exposed (mean 149.5); strong contrast; strong centre subject; right after a scene change; clean bottom band; face clear above the type. Dark frame \u2014 the Desert palette reads clean here. Staatliches fits it biggest (172px). Headline bottom \u2014 the face stays clear above the type."
+      }
+    },
+    "phone": {
+      "scrollWidth": 390
+    },
+    "face": {
+      "backend": "webgl"
+    }
+  },
+  "errors": []
+}

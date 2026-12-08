@@ -37,7 +37,32 @@ treatments he liked: Classic, Matched, Desert. The five extra v3
 treatments are gone from the app entirely, and the font menu is back to
 his picked system (Anton, Fjalla One, Russo One, Staatliches).
 
-**v5 — real face detection (Dec 8, 2026):** the app now knows where his
+**v6 — the approved fix treatment is now Classic (Dec 8, 2026):** Victor
+approved the fix renders ("Those look better"), so Classic IS that
+treatment now: flat Anton, **no black outline anywhere on the headline**,
+heavy full-frame gradient scrim (clear at top, ~84% black at the
+bottom), red #D2202F hit word, Fjalla One sub-line in white, centred,
+bottom-anchored. The v5 designs failed because they copied the thick
+black outline from the TikTok references' in-video captions — outlined
+captions work inside videos, not as covers (as a cover they read as meme
+text) — and used weak scrims, so busy backgrounds fought the type. The
+fix treatment is ported from `design-v5/fix_test.py` (`fix-monte.png` /
+`fix-desk.png` are the approved renders). The auto-picker now **prefers
+Classic for the best cover**; Matched and Desert stay as alternates and
+only jump Classic when CLEARLY better on that frame (Desert on a very
+dark frame, bandLum < 60 — ordinary desk/Monte footage measures 74–120;
+Matched on a very strongly coloured frame,
+accent saturation ≥ 0.55 — ordinary frames measure 0.00–0.47). The Classic headline is bottom-anchored at
+y=1650 and pushed below the lowest detected face (+40px), so the title
+band never overlaps a face — the v5 face rule (30-point penalty) still
+applies at frame scoring. **Grid-crop rule:** Instagram's profile grid
+(and probably TikTok's) crops covers to 3:4, roughly y240–1680 on a
+1080×1920 canvas, so EVERY letter must sit between y260 and y1660 — the
+fix renders' sub-line at ~y1760–1830 would be cut in the grid, which is
+why the block ends at 1650, not 1810. The scrim ramp anchors to the
+headline top, so the type always sits on the full scrim while a face
+above it stays clear. No outline strokes exist anywhere in the app
+(the test asserts no `strokeText` call).
 face actually is, instead of the centre-subject proxy. `vladmandic/human`
 3.3.6 is **vendored** in `vendor/human.js` with the BlazeFace model in
 `models/` (`blazeface.json` + `blazeface.bin`) — no CDN, no API key, all
@@ -63,22 +88,32 @@ doesn't sit on top of caption text. Frames whose mid band is text-heavy
 the alternates (different frame, different treatment).
 
 **Treatment** — priority rules, driven by the frame itself:
-- Dark band → **Desert** (his carousel palette).
-- Strong colour in the frame → **Matched** (accent pulled from the pixels).
-- Otherwise **Classic** (white Anton, red #D2202F hit, dark scrim).
+- **Classic is the primary treatment** (v6 fix: flat Anton, heavy scrim,
+  no outline — the look Victor approved). It wins by default.
+- Very dark frame (bandLum < 60 — ordinary desk/Monte footage measures
+  74–120, so this only fires on genuinely near-black footage) →
+  **Desert** (his carousel palette).
+- Very strong colour in the frame (accent saturation ≥ 0.55) →
+  **Matched** (accent pulled from the pixels).
+- Otherwise **Classic** (white Anton, red #D2202F hit, heavy scrim).
 
 **Font** — every font is measured against the headline (how big it fits in
-3 lines or fewer) plus a small affinity bonus for the treatment; biggest
-honest score wins. Fonts: Anton, Fjalla One, Russo One, Staatliches —
+3 lines or fewer — 4 for Classic, which renders centred nearly edge to
+edge) plus a small affinity bonus for the treatment; biggest honest
+score wins. Fonts: Anton, Fjalla One, Russo One, Staatliches —
 all Google Fonts, OFL, free including commercial.
 
 **Layout** — headline bottom, always, with a dark scrim. Face stays
-clear above the type — his v1/v2 system.
+clear above the type — his v1/v2 system. For Classic the block is
+bottom-anchored at y=1650 (inside the 3:4 profile-grid crop — every
+letter between y260 and y1660) and pushed below the lowest detected
+face, so the title never covers a face.
 
-Text always sits inside the safe band — clear of the top 250px, bottom
-300px, and right 200px (TikTok UI) — so faces stay clear above the
-headline. Landscape clips are center-cropped to vertical, and the app says
-so.
+Classic's headline is centred nearly edge to edge (max width 1050px, as
+in the approved fix renders) — the Matched/Desert text zone still sits
+inside the safe band (clear of the top 250px, bottom 300px, and right
+200px of TikTok UI). Landscape clips are center-cropped to vertical,
+and the app says so.
 
 ## Files
 
@@ -101,6 +136,25 @@ so.
   Note: face detection runs ~1.8s/frame in headless Chromium (SwiftShader
   software WebGL); on a real phone with a GPU it's ~20ms/frame. The full
   test suite takes ~10 minutes for that reason.
+- `test_v6.py` — v6 verification (Playwright): unit-tests the Classic
+  headline placement (`classicHeadlineTop`) and the Classic-preferred
+  treatment ranking with synthetic cases, asserts no `strokeText` call
+  anywhere in `app.js`, runs full generates on both real clips (best
+  cover must be Classic/Anton with the fix treatment named in the reason
+  line, plus a pixel-level heavy-scrim proof — bottom of the rendered
+  cover much darker than the raw frame, top unchanged), asserts every
+  cover's headline block stays inside the profile-grid safe zone
+  (y260–1660), proves the face rule on the mixed clip, checks the 390px
+  phone layout. `test_v6/` `contact_sheet.py` builds
+  `test_v6/contact-sheet-v6.png` from the run. **Sandbox font note:**
+  the sandbox proxy cannot reach Google Fonts, so the test serves the
+  repo's own TTFs (`../fonts/*.ttf`) and injects local @font-face rules
+  (test-only — the product still uses Google Fonts), then proves the
+  real fonts are in use with a measureText width probe; without this,
+  canvas measures the fallback and the Monte secret cover shrinks to
+  168px (fallback "MY SECRET TO" is 1496px vs real Anton's ~1035px).
+  `document.fonts.check()` is unreliable in the sandbox (returns True
+  with no faces loaded) — the width probe is the assertion.
 - `test_v5/mixed-face.mp4` — synthetic avoidance clip: 5s of the desk clip
   + 5s of the same footage shifted down 500px so the face sits in the
   headline band (face stays upright, so BlazeFace still finds it).

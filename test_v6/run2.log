@@ -1,0 +1,109 @@
+127.0.0.1 - - [08/Dec/2026 18:54:34] "GET /cover-studio/index.html HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 18:54:34] "GET /cover-studio/styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 18:54:34] "GET /cover-studio/vendor/human.js HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 18:54:34] "GET /cover-studio/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 18:54:38] "GET /fonts/Anton.ttf HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 18:54:38] "GET /fonts/FjallaOne.ttf HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 18:54:38] "GET /fonts/RussoOne.ttf HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 18:54:38] "GET /fonts/Staatliches.ttf HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 18:54:39] "GET /cover-studio/models/blazeface.json HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 18:54:39] "GET /cover-studio/models/blazeface.bin HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 19:08:06] "GET /cover-studio/index.html HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 19:08:06] "GET /cover-studio/styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 19:08:06] "GET /cover-studio/vendor/human.js HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 19:08:06] "GET /cover-studio/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 19:08:08] "GET /fonts/Anton.ttf HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 19:08:08] "GET /fonts/FjallaOne.ttf HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 19:08:08] "GET /fonts/RussoOne.ttf HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 19:08:08] "GET /fonts/Staatliches.ttf HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 19:08:09] "GET /cover-studio/models/blazeface.json HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 19:08:09] "GET /cover-studio/models/blazeface.bin HTTP/1.1" 200 -
+STATIC: no strokeText call, STYLES restricted, rankTreatments clean, v6 helpers present — OK
+FONTS (local @font-face, width probe): {'anton': 518, 'sans': 748, 'fjalla': 607, 'russo': 895, 'staat': 552}
+UI check: no font/style/layout pickers, no sub-line, no more-ideas — OK
+STYLES: ['classic', 'matched', 'desert'] | LAYOUTS: ['bottom'] | FONTS: ['anton', 'fjalla', 'russo', 'staatliches']
+CLASSIC consts: {'top': 920, 'bottom': 1650, 'maxw': 1050, 'alpha': 0.8431372549019608}
+face lib loaded: True | backend: webgl
+FACE: vendored human.js + blazeface model loaded — OK
+classicHeadlineTop [no faces (null) — bottom-anchored at 1650]: 904
+classicHeadlineTop [no faces (empty) — bottom-anchored at 1650]: 904
+classicHeadlineTop [face high, bottom 0.30 — no push]: 904
+classicHeadlineTop [face bottom 0.63 — pushed to 1250]: 1250
+classicHeadlineTop [face bottom 0.90 — pushed to 1768]: 1768
+classicHeadlineTop [two faces, second bottom 0.85 — pushed to 1672]: 1672
+UNIT: classicHeadlineTop — OK
+rankTreatments [balanced frame — Classic first]: ['classic', 'matched', 'desert']
+rankTreatments [near-black frame (bandLum 45) — Desert clearly wins]: ['desert', 'classic', 'matched']
+rankTreatments [ordinary dark desk frame (bandLum 80) — Classic still first]: ['classic', 'desert', 'matched']
+rankTreatments [very strong colour — Matched clearly wins]: ['matched', 'classic', 'desert']
+rankTreatments [moderately dark — Classic still first, Desert second]: ['classic', 'desert', 'matched']
+rankTreatments [no colour at all — Classic first]: ['classic', 'matched', 'desert']
+UNIT: rankTreatments Classic-preferred — OK
+faceBandPenalty [face high, bottom 0.58]: penalty=0 inBand=False
+faceBandPenalty [face bottom exactly 0.62 (boundary)]: penalty=0 inBand=False
+faceBandPenalty [face bottom 0.63, just in band]: penalty=30 inBand=True
+faceBandPenalty [face low, bottom 0.90]: penalty=30 inBand=True
+faceBandPenalty [no faces]: penalty=0 inBand=False
+faceBandPenalty [null boxes]: penalty=0 inBand=False
+faceBandPenalty [two faces, second one low]: penalty=30 inBand=True
+UNIT: faceBandPenalty — OK
+FONTS: real Anton confirmed by width probe (518px at 100px, fallback is 748px)
+  GRID mixed-face @2.05s classic: type y 1141..1513 — inside 260..1660
+  GRID mixed-face @5.05s desert: type y 876..1560 — inside 260..1660
+  GRID mixed-face @7.05s matched: type y 876..1560 — inside 260..1660
+
+RUN mixed-face [44 BOOKS. 14 WERE WORTH IT.]
+  BEST: Frame at 2.05s scored 89.8/100 — sharp (lap var 199.7); well exposed (mean 116.5); strong contrast; right after a scene change; clean bottom band; face clear above the type. Classic — flat type, heavy scrim, your approved look. Anton fits it biggest (200px). Headline bottom — the face stays clear above the type.
+  faces: checked 10 / 10 | in-band frames: 4
+  ALT : #2 · DESERT · FJALLA ONE · BOTTOM | Score 86.9/100 · frame at 5.05s
+  ALT : #3 · MATCHED · ANTON · BOTTOM | Score 54.9/100 · frame at 7.05s
+MIXED: low-half frames: 5, flagged in-band: 4
+MIXED: best frame avoided the low-face half — OK
+  GRID desk-44 @2.05s classic: type y 1137..1509 — inside 260..1660
+  GRID desk-44 @8.05s desert: type y 876..1560 — inside 260..1660
+  GRID desk-44 @23.05s matched: type y 876..1560 — inside 260..1660
+  SCRIM desk-44: top raw 223 -> cover 223 | bottom raw 85 -> cover 13
+
+RUN desk-44 [44 BOOKS. 14 WERE WORTH IT.]
+  BEST: Frame at 2.05s scored 89.1/100 — sharp (lap var 188.1); well exposed (mean 116.6); strong contrast; right after a scene change; clean bottom band; face clear above the type. Classic — flat type, heavy scrim, your approved look. Anton fits it biggest (200px). Headline bottom — the face stays clear above the type.
+  faces: checked 29 / 29 | in-band frames: 2
+  ALT : #2 · DESERT · FJALLA ONE · BOTTOM | Score 87.7/100 · frame at 8.05s
+  ALT : #3 · MATCHED · ANTON · BOTTOM | Score 87.3/100 · frame at 23.05s
+  GRID desk-sleep @2.05s classic: type y 1230..1650 — inside 260..1660
+  GRID desk-sleep @8.05s desert: type y 1116..1560 — inside 260..1660
+  GRID desk-sleep @23.05s matched: type y 876..1560 — inside 260..1660
+  SCRIM desk-sleep: top raw 223 -> cover 223 | bottom raw 85 -> cover 13
+
+RUN desk-sleep [I READ IN MY SLEEP.]
+  BEST: Frame at 2.05s scored 89.1/100 — sharp (lap var 188.1); well exposed (mean 116.6); strong contrast; right after a scene change; clean bottom band; face clear above the type. Classic — flat type, heavy scrim, your approved look. Anton fits it biggest (200px). Headline bottom — the face stays clear above the type.
+  faces: checked 29 / 29 | in-band frames: 2
+  ALT : #2 · DESERT · FJALLA ONE · BOTTOM | Score 87.7/100 · frame at 8.05s
+  ALT : #3 · MATCHED · RUSSO ONE · BOTTOM | Score 87.3/100 · frame at 23.05s
+  GRID monte-44 @22.05s classic: type y 1014..1650 — inside 260..1660
+  GRID monte-44 @20.05s desert: type y 876..1560 — inside 260..1660
+  GRID monte-44 @37.05s matched: type y 876..1560 — inside 260..1660
+  SCRIM monte-44: top raw 176 -> cover 176 | bottom raw 70 -> cover 10
+
+RUN monte-44 [44 BOOKS. 14 WERE WORTH IT.]
+  BEST: Frame at 22.05s scored 94.4/100 — sharp (lap var 574); well exposed (mean 139); strong contrast; strong centre subject; right after a scene change; no face in frame. Classic — flat type, heavy scrim, your approved look. Anton fits it biggest (200px). Headline bottom — the face stays clear above the type.
+  faces: checked 117 / 117 | in-band frames: 10
+  ALT : #2 · DESERT · FJALLA ONE · BOTTOM | Score 93.9/100 · frame at 20.05s
+  ALT : #3 · MATCHED · ANTON · BOTTOM | Score 93.3/100 · frame at 37.05s
+  GRID monte-secret @22.05s classic: type y 1014..1650 — inside 260..1660
+  GRID monte-secret @20.05s desert: type y 636..1560 — inside 260..1660
+  GRID monte-secret @37.05s matched: type y 636..1560 — inside 260..1660
+  SCRIM monte-secret: top raw 176 -> cover 176 | bottom raw 70 -> cover 10
+
+RUN monte-secret [MY SECRET TO READING SO MANY BOOKS]
+  BEST: Frame at 22.05s scored 94.4/100 — sharp (lap var 574); well exposed (mean 139); strong contrast; strong centre subject; right after a scene change; no face in frame. Classic — flat type, heavy scrim, your approved look. Anton fits it biggest (200px). Headline bottom — the face stays clear above the type.
+  faces: checked 117 / 117 | in-band frames: 10
+  ALT : #2 · DESERT · STAATLICHES · BOTTOM | Score 93.9/100 · frame at 20.05s
+  ALT : #3 · MATCHED · STAATLICHES · BOTTOM | Score 93.3/100 · frame at 37.05s
+
+SWAP: reason changed: True | image changed: True
+phone: real fonts injected — OK
+phone scrollWidth: 390 (viewport 390)
+phone generate works, screenshot saved
+
+JS errors: none
+ALL TESTS PASSED
