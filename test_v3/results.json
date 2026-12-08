@@ -1,0 +1,198 @@
+{
+  "log": {
+    "unit": {
+      "fonts": {
+        "Anton": true,
+        "Fjalla One": true,
+        "Russo One": true,
+        "Staatliches": true,
+        "Oswald": true,
+        "Bebas Neue": true,
+        "Barlow Condensed": true,
+        "Teko": true
+      },
+      "treatments": {
+        "bignumber": [
+          "bignumber",
+          "desert",
+          "classic",
+          "matched",
+          "outline",
+          "duotone",
+          "minimal",
+          "split"
+        ],
+        "split": [
+          "split",
+          "classic",
+          "matched",
+          "desert",
+          "outline",
+          "duotone",
+          "minimal",
+          "bignumber"
+        ],
+        "desert": [
+          "desert",
+          "classic",
+          "matched",
+          "outline",
+          "duotone",
+          "minimal",
+          "bignumber",
+          "split"
+        ],
+        "matched": [
+          "matched",
+          "classic",
+          "desert",
+          "outline",
+          "duotone",
+          "minimal",
+          "bignumber",
+          "split"
+        ],
+        "outline": [
+          "outline",
+          "classic",
+          "matched",
+          "desert",
+          "duotone",
+          "minimal",
+          "bignumber",
+          "split"
+        ],
+        "minimal": [
+          "minimal",
+          "classic",
+          "matched",
+          "desert",
+          "outline",
+          "duotone",
+          "bignumber",
+          "split"
+        ],
+        "duotone": [
+          "duotone",
+          "classic",
+          "matched",
+          "desert",
+          "outline",
+          "minimal",
+          "bignumber",
+          "split"
+        ],
+        "classic": [
+          "classic",
+          "matched",
+          "desert",
+          "outline",
+          "duotone",
+          "minimal",
+          "bignumber",
+          "split"
+        ]
+      },
+      "font_wins": {
+        "anton": [
+          "classic/WORTH IT.",
+          "classic/44 BOOKS. 14 WERE ",
+          "classic/MY SECRET TO READI",
+          "bignumber/WORTH IT.",
+          "bignumber/44 BOOKS. 14 WERE ",
+          "bignumber/MY SECRET TO READI"
+        ],
+        "oswald": [
+          "matched/WORTH IT.",
+          "matched/44 BOOKS. 14 WERE ",
+          "matched/MY SECRET TO READI"
+        ],
+        "fjalla": [
+          "desert/WORTH IT.",
+          "desert/44 BOOKS. 14 WERE ",
+          "desert/MY SECRET TO READI"
+        ],
+        "bebas": [
+          "outline/WORTH IT.",
+          "outline/44 BOOKS. 14 WERE ",
+          "outline/MY SECRET TO READI"
+        ],
+        "russo": [
+          "duotone/WORTH IT.",
+          "duotone/44 BOOKS. 14 WERE ",
+          "duotone/MY SECRET TO READI"
+        ],
+        "teko": [
+          "minimal/WORTH IT."
+        ],
+        "barlow": [
+          "minimal/44 BOOKS. 14 WERE ",
+          "minimal/MY SECRET TO READI"
+        ],
+        "staatliches": [
+          "split/WORTH IT.",
+          "split/44 BOOKS. 14 WERE ",
+          "split/MY SECRET TO READI"
+        ]
+      }
+    },
+    "runs": {
+      "desk-44": {
+        "headline": "44 BOOKS. 14 WERE WORTH IT.",
+        "reason": "Frame at 1.05s scored 99.2/100 \u2014 sharp (lap var 803); well exposed (mean 112.8); strong contrast; strong centre subject; right after a scene change. Your headline leads with a number, so Big Number goes giant. Anton fits it biggest (152px). Headline bottom \u2014 the face stays clear above the type.",
+        "alts": [
+          "#2 \u00b7 DESERT \u00b7 FJALLA ONE \u00b7 TOP | Score 88.4/100 \u00b7 frame at 8.05s",
+          "#3 \u00b7 MATCHED \u00b7 OSWALD \u00b7 TOP | Score 88.1/100 \u00b7 frame at 23.05s"
+        ]
+      },
+      "desk-sleep": {
+        "headline": "I READ IN MY SLEEP.",
+        "reason": "Frame at 1.05s scored 99.2/100 \u2014 sharp (lap var 803); well exposed (mean 112.8); strong contrast; strong centre subject; right after a scene change. Dark frame \u2014 the Desert palette reads clean here. Fjalla One fits it biggest (200px). Headline bottom \u2014 the face stays clear above the type.",
+        "alts": [
+          "#2 \u00b7 MATCHED \u00b7 OSWALD \u00b7 TOP | Score 88.4/100 \u00b7 frame at 8.05s",
+          "#3 \u00b7 CLASSIC \u00b7 ANTON \u00b7 TOP | Score 88.1/100 \u00b7 frame at 23.05s"
+        ]
+      },
+      "monte-44": {
+        "headline": "44 BOOKS. 14 WERE WORTH IT.",
+        "reason": "Frame at 43.05s scored 99.5/100 \u2014 sharp (lap var 1225.5); well exposed (mean 93.7); strong contrast; strong centre subject; right after a scene change. Your headline leads with a number, so Big Number goes giant. Anton fits it biggest (152px). Headline bottom \u2014 the face stays clear above the type.",
+        "alts": [
+          "#2 \u00b7 DESERT \u00b7 FJALLA ONE \u00b7 BOTTOM | Score 95.7/100 \u00b7 frame at 22.05s",
+          "#3 \u00b7 DUOTONE \u00b7 RUSSO ONE \u00b7 BOTTOM | Score 94.8/100 \u00b7 frame at 20.05s"
+        ]
+      },
+      "monte-secret": {
+        "headline": "MY SECRET TO READING SO MANY BOOKS",
+        "reason": "Frame at 43.05s scored 99.5/100 \u2014 sharp (lap var 1225.5); well exposed (mean 93.7); strong contrast; strong centre subject; right after a scene change. Dark frame \u2014 the Desert palette reads clean here. Fjalla One fits it biggest (104px). Headline bottom \u2014 the face stays clear above the type.",
+        "alts": [
+          "#2 \u00b7 DUOTONE \u00b7 RUSSO ONE \u00b7 BOTTOM | Score 95.7/100 \u00b7 frame at 22.05s",
+          "#3 \u00b7 CLASSIC \u00b7 ANTON \u00b7 BOTTOM | Score 94.8/100 \u00b7 frame at 20.05s"
+        ]
+      },
+      "land-sleep": {
+        "headline": "I READ IN MY SLEEP.",
+        "reason": "Frame at 1.05s scored 100/100 \u2014 sharp (lap var 1965.2); well exposed (mean 112.9); strong contrast; strong centre subject; right after a scene change. Wide clip \u2014 Split puts the frame left and the type in its own panel. Staatliches fits it biggest (200px). Type panel \u2014 centred in it.",
+        "alts": [
+          "#2 \u00b7 DESERT \u00b7 FJALLA ONE \u00b7 TOP | Score 95/100 \u00b7 frame at 5.05s",
+          "#3 \u00b7 MATCHED \u00b7 OSWALD \u00b7 BOTTOM | Score 94.3/100 \u00b7 frame at 7.05s"
+        ]
+      },
+      "bright-sleep": {
+        "headline": "I READ IN MY SLEEP.",
+        "reason": "Frame at 1.05s scored 56.9/100 \u2014 strong centre subject. Bright, busy band behind the type \u2014 Outline reads without a heavy box. Bebas Neue fits it biggest (200px). Headline bottom \u2014 the face stays clear above the type.",
+        "alts": [
+          "#2 \u00b7 CLASSIC \u00b7 ANTON \u00b7 TOP | Score 50/100 \u00b7 frame at 4.05s",
+          "#3 \u00b7 MINIMAL \u00b7 FJALLA ONE \u00b7 BOTTOM | Score 49.3/100 \u00b7 frame at 8.05s"
+        ]
+      },
+      "swap": {
+        "before": "Frame at 1.05s scored 56.9/100 \u2014 strong centre subject. Bright, busy band behind the type \u2014 Outline reads without a heavy box. Bebas Neue fits it biggest (200px). Headline bottom \u2014 the face stays clear above the type.",
+        "after": "Frame at 4.05s scored 50/100 \u2014 right after a scene change. Balanced frame \u2014 Classic, your default system. Anton fits it biggest (200px). Headline top \u2014 the bottom of this frame is busy."
+      }
+    },
+    "phone": {
+      "scrollWidth": 390
+    }
+  },
+  "errors": []
+}

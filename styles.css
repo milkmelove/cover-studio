@@ -117,7 +117,6 @@ body {
   margin: 16px 0 6px;
   color: var(--text);
 }
-.field-label .optional { color: var(--muted); text-transform: none; letter-spacing: 0; }
 .text-input {
   width: 100%;
   background: var(--card-2);
@@ -131,44 +130,6 @@ body {
 }
 .text-input:focus { outline: 2px solid var(--red); border-color: var(--red); }
 .hint { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
-
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.chip {
-  background: var(--card-2);
-  border: 1px solid var(--line);
-  color: var(--text);
-  font-family: "Fjalla One", sans-serif;
-  font-size: 16px;
-  text-transform: uppercase;
-  padding: 8px 13px;
-  border-radius: 999px;
-  cursor: pointer;
-  min-height: 40px;
-}
-.chip:hover { border-color: rgba(255, 255, 255, 0.4); }
-.chip.active { background: var(--red); border-color: var(--red); color: #fff; }
-
-/* Style picker */
-.style-picker {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.style-btn {
-  background: var(--card-2);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  color: var(--text);
-  font-family: "Fjalla One", sans-serif;
-  padding: 12px 10px;
-  cursor: pointer;
-  text-align: left;
-  min-height: 56px;
-}
-.style-btn:hover { border-color: rgba(255, 255, 255, 0.4); }
-.style-btn.active { border-color: var(--red); box-shadow: 0 0 0 1px var(--red) inset; }
-.style-name { display: block; font-size: 17px; letter-spacing: 0.04em; }
-.style-desc { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
 
 /* Buttons */
 .btn {
@@ -222,41 +183,69 @@ body {
   padding: 12px 14px;
 }
 
-/* Results */
+/* Results — best cover first, alternates below */
 .results-note { color: var(--muted); font-size: 15px; margin: 0 0 16px; }
-.covers { display: flex; flex-direction: column; gap: 18px; }
-.cover-card {
-  background: var(--card-2);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 12px;
-}
-.cover-card img {
+.best-cover img {
   width: 100%;
-  max-width: 360px;
+  max-width: 420px;
   display: block;
   margin: 0 auto;
   border-radius: 8px;
   background: #000;
 }
-.cover-meta { padding: 12px 4px 0; }
-.cover-style {
+.reason-line {
+  font-size: 15px;
+  color: var(--text);
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--red);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 14px 0 0;
+  line-height: 1.5;
+}
+.alts-heading {
   font-family: "Anton", sans-serif;
   font-size: 18px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  margin: 22px 0 12px;
 }
-.cover-style .swatch {
+.alts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.alt-card {
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px;
+}
+.alt-card img {
+  width: 100%;
+  display: block;
+  border-radius: 6px;
+  background: #000;
+}
+.alt-meta { padding: 10px 2px 0; }
+.alt-style {
+  font-family: "Anton", sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.alt-style .swatch {
   display: inline-block;
-  width: 14px; height: 14px;
+  width: 12px; height: 12px;
   border-radius: 3px;
-  margin-left: 6px;
+  margin-left: 5px;
   vertical-align: -1px;
   border: 1px solid rgba(255, 255, 255, 0.35);
 }
-.cover-score { font-size: 15px; color: var(--muted); margin: 6px 0 0; }
-.cover-reason { font-size: 14px; color: var(--muted); margin: 2px 0 0; }
-.cover-card .btn { margin-top: 12px; font-size: 17px; padding: 12px; min-height: 48px; }
+.alt-score { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+.alt-card .btn { margin-top: 10px; font-size: 15px; padding: 10px; min-height: 44px; }
+.alt-card .btn + .btn { margin-top: 8px; }
 
 footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 8px; }
 footer p { margin: 6px 0; }
@@ -264,5 +253,6 @@ footer p { margin: 6px 0; }
 
 @media (max-width: 380px) {
   .masthead h1 { font-size: 48px; }
-  .style-picker { grid-template-columns: 1fr 1fr; }
+  .alts { gap: 8px; }
+  .alt-style { font-size: 13px; }
 }
