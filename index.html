@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cover Studio — @.vicreads</title>
+<meta name="description" content="Turn your reel footage into covers in your own style. Video never leaves your device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fjalla+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <h1>COVER<br><span class="red">STUDIO</span></h1>
+    <p class="tagline">Your reel. Your frame. Your style.</p>
+    <p class="handle">@.vicreads</p>
+    <p class="privacy">Your video never leaves this device — everything runs in your browser. No uploads, no accounts.</p>
+  </header>
+
+  <!-- Step 1: import -->
+  <section class="card" id="step-import">
+    <h2><span class="step-num">1</span> Import your video</h2>
+    <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Choose a video file">
+      <div class="dz-icon">▸</div>
+      <p class="dz-main">Tap to choose a video, or drop one here</p>
+      <p class="dz-sub">MP4 or MOV, a few minutes long. Works on iPhone and laptop.</p>
+      <input type="file" id="file-input" accept="video/*" hidden>
+    </div>
+    <div class="video-preview" id="video-preview" hidden>
+      <video id="video-el" muted playsinline preload="auto"></video>
+      <p class="video-meta" id="video-meta"></p>
+      <p class="video-note" id="video-note" hidden></p>
+      <button class="btn btn-ghost" id="change-video" type="button">Choose a different video</button>
+    </div>
+  </section>
+
+  <!-- Step 2: headline + style -->
+  <section class="card" id="step-words">
+    <h2><span class="step-num">2</span> Your headline</h2>
+    <label class="field-label" for="headline">Headline</label>
+    <input type="text" id="headline" class="text-input" placeholder="44 BOOKS. 14 WERE WORTH IT."
+      value="44 BOOKS. 14 WERE WORTH IT." maxlength="80" autocomplete="off">
+    <p class="hint">Tap a word below to make it the red hit word. No tap = longest word wins.</p>
+    <div class="chips" id="hit-chips" aria-label="Choose the hit word"></div>
+
+    <label class="field-label" for="subline">Sub-line <span class="optional">(optional)</span></label>
+    <input type="text" id="subline" class="text-input" placeholder="I READ THEM ALL. ONLY 14 EARNED IT."
+      value="I READ THEM ALL. ONLY 14 EARNED IT." maxlength="80" autocomplete="off">
+
+    <p class="field-label">Style</p>
+    <div class="style-picker" id="style-picker" role="radiogroup" aria-label="Cover style">
+      <button type="button" class="style-btn active" data-style="auto" role="radio" aria-checked="true">
+        <span class="style-name">AUTO</span><span class="style-desc">3 different looks</span>
+      </button>
+      <button type="button" class="style-btn" data-style="classic" role="radio" aria-checked="false">
+        <span class="style-name">CLASSIC</span><span class="style-desc">White + red</span>
+      </button>
+      <button type="button" class="style-btn" data-style="matched" role="radio" aria-checked="false">
+        <span class="style-name">MATCHED</span><span class="style-desc">Colors from the clip</span>
+      </button>
+      <button type="button" class="style-btn" data-style="desert" role="radio" aria-checked="false">
+        <span class="style-name">DESERT</span><span class="style-desc">Carousel palette</span>
+      </button>
+    </div>
+
+    <button class="btn btn-primary" id="generate" type="button" disabled>Make my covers</button>
+    <div class="progress" id="progress" hidden>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <p class="progress-text" id="progress-text">Scanning your video…</p>
+    </div>
+    <p class="error" id="error" hidden></p>
+  </section>
+
+  <!-- Step 3: results -->
+  <section class="card" id="step-results" hidden>
+    <h2><span class="step-num">3</span> Pick your cover</h2>
+    <p class="results-note" id="results-note"></p>
+    <div class="covers" id="covers"></div>
+    <button class="btn btn-primary" id="download-all" type="button">Download all 3</button>
+    <button class="btn btn-ghost" id="start-over" type="button">Start over with the same video</button>
+  </section>
+
+  <footer>
+    <p>Built for @.vicreads · Cover Studio · No uploads, no accounts, no cost.</p>
+    <p class="foot-note">Tip: locked-off talking-head clips give the sharpest frames. Landscape clips get center-cropped to vertical.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
