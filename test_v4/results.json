@@ -1,0 +1,88 @@
+{
+  "log": {
+    "unit": {
+      "fonts": {
+        "Anton": true,
+        "Fjalla One": true,
+        "Russo One": true,
+        "Staatliches": true
+      },
+      "treatments": {
+        "desert": [
+          "desert",
+          "classic",
+          "matched"
+        ],
+        "matched": [
+          "matched",
+          "classic",
+          "desert"
+        ],
+        "classic": [
+          "classic",
+          "matched",
+          "desert"
+        ]
+      },
+      "font_wins": {
+        "anton": [
+          "classic/WORTH IT.",
+          "classic/44 BOOKS. 14 WERE ",
+          "classic/MY SECRET TO READI"
+        ],
+        "russo": [
+          "matched/WORTH IT.",
+          "matched/44 BOOKS. 14 WERE ",
+          "matched/MY SECRET TO READI"
+        ],
+        "fjalla": [
+          "desert/WORTH IT.",
+          "desert/44 BOOKS. 14 WERE ",
+          "desert/MY SECRET TO READI"
+        ]
+      }
+    },
+    "runs": {
+      "desk-44": {
+        "headline": "44 BOOKS. 14 WERE WORTH IT.",
+        "reason": "Frame at 2.05s scored 89.1/100 \u2014 sharp (lap var 188.1); well exposed (mean 116.6); strong contrast; right after a scene change; clean bottom band. Dark frame \u2014 the Desert palette reads clean here. Fjalla One fits it biggest (152px). Headline bottom \u2014 the face stays clear above the type.",
+        "alts": [
+          "#2 \u00b7 MATCHED \u00b7 RUSSO ONE \u00b7 BOTTOM | Score 87.7/100 \u00b7 frame at 8.05s",
+          "#3 \u00b7 CLASSIC \u00b7 ANTON \u00b7 BOTTOM | Score 87.3/100 \u00b7 frame at 23.05s"
+        ]
+      },
+      "desk-sleep": {
+        "headline": "I READ IN MY SLEEP.",
+        "reason": "Frame at 2.05s scored 89.1/100 \u2014 sharp (lap var 188.1); well exposed (mean 116.6); strong contrast; right after a scene change; clean bottom band. Dark frame \u2014 the Desert palette reads clean here. Fjalla One fits it biggest (200px). Headline bottom \u2014 the face stays clear above the type.",
+        "alts": [
+          "#2 \u00b7 MATCHED \u00b7 RUSSO ONE \u00b7 BOTTOM | Score 87.7/100 \u00b7 frame at 8.05s",
+          "#3 \u00b7 CLASSIC \u00b7 ANTON \u00b7 BOTTOM | Score 87.3/100 \u00b7 frame at 23.05s"
+        ]
+      },
+      "monte-44": {
+        "headline": "44 BOOKS. 14 WERE WORTH IT.",
+        "reason": "Frame at 22.05s scored 94.4/100 \u2014 sharp (lap var 574); well exposed (mean 139); strong contrast; strong centre subject; right after a scene change. Dark frame \u2014 the Desert palette reads clean here. Fjalla One fits it biggest (152px). Headline bottom \u2014 the face stays clear above the type.",
+        "alts": [
+          "#2 \u00b7 CLASSIC \u00b7 ANTON \u00b7 BOTTOM | Score 93.9/100 \u00b7 frame at 20.05s",
+          "#3 \u00b7 MATCHED \u00b7 RUSSO ONE \u00b7 BOTTOM | Score 93.3/100 \u00b7 frame at 37.05s"
+        ]
+      },
+      "monte-secret": {
+        "headline": "MY SECRET TO READING SO MANY BOOKS",
+        "reason": "Frame at 22.05s scored 94.4/100 \u2014 sharp (lap var 574); well exposed (mean 139); strong contrast; strong centre subject; right after a scene change. Dark frame \u2014 the Desert palette reads clean here. Fjalla One fits it biggest (104px). Headline bottom \u2014 the face stays clear above the type.",
+        "alts": [
+          "#2 \u00b7 CLASSIC \u00b7 ANTON \u00b7 BOTTOM | Score 93.9/100 \u00b7 frame at 20.05s",
+          "#3 \u00b7 MATCHED \u00b7 RUSSO ONE \u00b7 BOTTOM | Score 93.3/100 \u00b7 frame at 37.05s"
+        ]
+      },
+      "swap": {
+        "before": "Frame at 22.05s scored 94.4/100 \u2014 sharp (lap var 574); well exposed (mean 139); strong contrast; strong centre subject; right after a scene change. Dark frame \u2014 the Desert palette reads clean here. Fjalla One fits it biggest (104px). Headline bottom \u2014 the face stays clear above the type.",
+        "after": "Frame at 20.05s scored 93.9/100 \u2014 sharp (lap var 385.9); well exposed (mean 149.5); strong contrast; strong centre subject; right after a scene change; clean bottom band. Balanced frame \u2014 Classic, your default system. Anton fits it biggest (104px). Headline bottom \u2014 the face stays clear above the type."
+      }
+    },
+    "phone": {
+      "scrollWidth": 390
+    }
+  },
+  "errors": []
+}

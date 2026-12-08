@@ -1,4 +1,4 @@
-/* Cover Studio v3 — AUTO-BEST — @.vicreads
+/* Cover Studio v4 — AUTO-BEST, restricted menu — @.vicreads
  *
  * Client-side only. The video never leaves the device: frames are sampled
  * from a <video> element, scored on canvas, and covers are rendered on
@@ -10,6 +10,14 @@
  * itself. One best cover, large, with a line explaining the pick; two
  * auto-picked alternates below to swap to. Nothing requires a choice.
  *
+ * v4 (Dec 8, 2026): Victor said the v3 covers were terrible and the v1/v2
+ * ones were way better — the giant stat over his face, the half-black
+ * panel with clipped text, the washed-out type on bright frames. So the
+ * auto-picker's menu is RESTRICTED to the three treatments he liked:
+ * Classic / Matched / Desert. The five extra v3 treatments are gone
+ * from the app entirely. Headline is always at the bottom with a dark
+ * scrim, face clear above the type — his v1/v2 system, exactly.
+ *
  * Frame scoring mirrors the CLI cover_generator.py (same weights, same rules):
  *   sharpness  35%  Laplacian variance — blurry frames lose.
  *   brightness 25%  Mean luminance; best 70-190, falls off outside.
@@ -17,29 +25,30 @@
  *   subject    20%  Centre-weighted edge density.
  *   Scene-change frames +3. Black / blown-out frames x0.1.
  *   Finalists must be >= 2s apart.
+ *   Bottom-band cleanliness: frames whose bottom band is busy (burned-in
+ *     captions live there) lose up to 5 points, so the headline doesn't
+ *     sit on top of caption text.
+ *   Mid-band text penalty: big burned-in title cards sit in the middle
+ *     of the frame (the desk clip opens with one). Large outlined text
+ *     has far higher local Laplacian variance than a face, so frames
+ *     whose mid band is text-heavy lose up to 12 points.
  *
  * The internal menu the app chooses from (never a picker):
- *   Treatments — Classic / Matched / Desert / Outline / Duotone /
- *                Minimal / Big Number / Split.
+ *   Treatments — Classic / Matched / Desert only.
  *   Headline fonts (all Google Fonts, OFL) — Anton, Fjalla One, Russo One,
- *                Staatliches, Oswald, Bebas Neue, Barlow Condensed, Teko.
+ *                Staatliches. His picked system.
  *                (Never Archivo Black or Alfa Slab One — Victor rejected
  *                those Dec 8, 2026.)
- *   Layouts — headline top / bottom / centre.
+ *   Layout — headline bottom, always. Face clear above the type.
  *
  * Auto-pick rules (all driven by the frame + headline, logged in the
  * reasoning line):
- *   Treatment — stat headline + mid/dark band → Big Number; wide clip →
- *     Split; dark band → Desert; strong colour in the frame → Matched;
- *     bright busy band → Outline; clean frame + clear space at the
- *     bottom → Minimal; flat colour + strong light/shade → Duotone;
+ *   Treatment — dark band → Desert; strong colour in the frame → Matched;
  *     otherwise Classic.
  *   Font — each font is measured against the headline (how big it fits
- *     in 3 lines or fewer) plus a small affinity bonus for the treatment
- *     and the headline's shape; biggest honest score wins.
- *   Layout — the headline goes in the band (top / centre / bottom) with
- *     the least edge density, i.e. the most empty space; bottom is
- *     preferred on near-ties (face stays clear above the type).
+ *     in 3 lines or fewer) plus a small affinity bonus for the treatment;
+ *     biggest honest score wins.
+ *   Layout — bottom, always. The face stays clear above the type.
  */
 
 (function () {
@@ -51,7 +60,6 @@
   var IVORY = "#F6F1EB";
   var TERRACOTTA = "#B57F6B";
   var MOCHA = "#5A3E36";
-  var PANEL = "#141414";
   var PAD_L = 72;
   var TEXT_RIGHT = W - 200;          // 880 — nothing past here (TikTok rail)
   var TEXT_W = TEXT_RIGHT - PAD_L;   // 808
@@ -63,21 +71,20 @@
   var MAX_FRAMES = 120;
   var N_COVERS = 3;                  // 1 best + 2 alternates
 
-  /* ---------- Fonts (all Google Fonts, OFL, free incl. commercial) ---------- */
+  /* ---------- Fonts (all Google Fonts, OFL, free incl. commercial) ----------
+     His picked system only — Anton, Fjalla One, Russo One, Staatliches.
+     (v4: the wider 8-font menu is gone; Victor liked the v1/v2 covers,
+     which were Anton/Fjalla, and the extra faces were part of the v3
+     mess.) ---------- */
   var FONTS = {
     anton:       { label: "Anton",            family: "Anton",            weight: 400, fallback: '"Arial Black", sans-serif' },
     fjalla:      { label: "Fjalla One",       family: "Fjalla One",       weight: 400, fallback: '"Arial Narrow", sans-serif' },
     russo:       { label: "Russo One",        family: "Russo One",        weight: 400, fallback: '"Arial Black", sans-serif' },
-    staatliches: { label: "Staatliches",      family: "Staatliches",      weight: 400, fallback: '"Arial Black", sans-serif' },
-    oswald:      { label: "Oswald",           family: "Oswald",           weight: 700, fallback: '"Arial Narrow", sans-serif' },
-    bebas:       { label: "Bebas Neue",       family: "Bebas Neue",       weight: 400, fallback: '"Arial Narrow", sans-serif' },
-    barlow:      { label: "Barlow Condensed", family: "Barlow Condensed", weight: 700, fallback: '"Arial Narrow", sans-serif' },
-    teko:        { label: "Teko",             family: "Teko",             weight: 600, fallback: '"Arial Narrow", sans-serif' }
+    staatliches: { label: "Staatliches",      family: "Staatliches",      weight: 400, fallback: '"Arial Black", sans-serif' }
   };
   var FONT_IDS = Object.keys(FONTS);
   var SUB_FONTS = {
-    fjalla: { family: "Fjalla One",       weight: 400, fallback: '"Arial Narrow", sans-serif' },
-    barlow: { family: "Barlow Condensed", weight: 600, fallback: '"Arial Narrow", sans-serif' }
+    fjalla: { family: "Fjalla One",       weight: 400, fallback: '"Arial Narrow", sans-serif' }
   };
   function fontStr(id, size, isSub) {
     var def = isSub ? SUB_FONTS[id] : FONTS[id];
@@ -85,12 +92,11 @@
     return def.weight + " " + size + 'px "' + def.family + '", ' + def.fallback;
   }
 
-  var STYLES = ["classic", "matched", "desert", "outline", "duotone", "minimal", "bignumber", "split"];
+  var STYLES = ["classic", "matched", "desert"];
   var STYLE_LABELS = {
-    classic: "Classic", matched: "Matched", desert: "Desert", outline: "Outline",
-    duotone: "Duotone", minimal: "Minimal", bignumber: "Big Number", split: "Split"
+    classic: "Classic", matched: "Matched", desert: "Desert"
   };
-  var LAYOUTS = ["bottom", "center", "top"];
+  var LAYOUTS = ["bottom"];
 
   var state = {
     file: null, videoURL: null, duration: 0, vw: 0, vh: 0, landscape: false,
@@ -171,7 +177,7 @@
         " · " + state.vw + "×" + state.vh;
       if (state.landscape) {
         videoNote.hidden = false;
-        videoNote.textContent = "Landscape clip — the app may pick Split to keep the frame whole.";
+        videoNote.textContent = "Landscape clip — center-cropped to vertical for the cover.";
       } else {
         videoNote.hidden = true;
       }
@@ -259,6 +265,19 @@
     var mean = sum / n;
     return { var: Math.max(0, sumSq / n - mean * mean), meanAbs: sumAbs / n };
   }
+  function laplacianStatsBand(gray, w, h, r0, r1) {
+    var n = 0, sum = 0, sumSq = 0;
+    var y0 = Math.max(1, Math.floor(h * r0)), y1 = Math.min(h - 1, Math.ceil(h * r1));
+    for (var y = y0; y < y1; y++) {
+      for (var x = 1; x < w - 1; x++) {
+        var i = y * w + x;
+        var lap = gray[i - w] + gray[i + w] + gray[i - 1] + gray[i + 1] - 4 * gray[i];
+        sum += lap; sumSq += lap * lap; n++;
+      }
+    }
+    var mean = n ? sum / n : 0;
+    return { var: n ? Math.max(0, sumSq / n - mean * mean) : 0 };
+  }
   function edgeDensityInBox(gray, w, h, x0, y0, x1, y1) {
     var sumAbs = 0, n = 0;
     for (var y = Math.max(1, y0); y < Math.min(h - 1, y1); y++) {
@@ -304,6 +323,30 @@
     if (lap.var < 5) flags.push("blurry");
     if (sceneChange) total += SCENE_BONUS;
     if (flags.indexOf("black-frame") !== -1 || flags.indexOf("blown-out") !== -1) total *= 0.1;
+
+    // Bottom-band cleanliness (v4): burned-in captions live at the bottom
+    // of his footage, and the headline always sits there now. Prefer
+    // frames whose bottom band is clean so the headline doesn't sit on
+    // top of caption text. Up to -5 points.
+    var bandEdgeSum = 0, bandEdgeN = 0;
+    for (var by = Math.floor(h * 0.55); by < h; by++) {
+      for (var bx = 0; bx < Math.floor(w * 0.8); bx++) {
+        var bi = by * w + bx;
+        bandEdgeSum += Math.abs(gray[bi + 1] - gray[bi]);
+        bandEdgeN++;
+      }
+    }
+    var bottomEdge = bandEdgeN ? bandEdgeSum / bandEdgeN / 255 : 0;
+    total -= Math.min(5, bottomEdge * 60);
+
+    // Mid-band text penalty (v4): big burned-in title cards sit in the
+    // middle of the frame — the desk clip opens with one. Large outlined
+    // text has far higher local Laplacian variance than a face (title
+    // card ~2000 vs clean talking head ~100-700 at sample resolution),
+    // so frames whose mid band is text-heavy lose up to 12 points —
+    // the headline would otherwise sit on top of the caption.
+    var midLapVar = laplacianStatsBand(gray, w, h, 0.30, 0.65).var;
+    total -= Math.min(12, Math.max(0, (midLapVar - 1000) / 50));
     total = Math.max(0, Math.min(100, total));
 
     return {
@@ -315,6 +358,8 @@
       contrastStd: Math.round(std * 10) / 10,
       contrast: Math.round(contrast * 1000) / 1000,
       subject: Math.round(subject * 1000) / 1000,
+      bottomEdge: Math.round(bottomEdge * 1000) / 1000,
+      midLapVar: Math.round(midLapVar * 10) / 10,
       nearSceneChange: sceneChange,
       flags: flags,
       total: Math.round(total * 10) / 10
@@ -342,6 +387,8 @@
     if (f.contrast >= 0.7) parts.push("strong contrast");
     if (f.subject >= 0.6) parts.push("strong centre subject");
     if (f.nearSceneChange) parts.push("right after a scene change");
+    if (f.bottomEdge !== undefined && f.bottomEdge < 0.02) parts.push("clean bottom band");
+    if (f.midLapVar !== undefined && f.midLapVar > 1000) parts.push("text-heavy mid band");
     if (f.flags.length) parts.push("flags: " + f.flags.join(", "));
     if (!parts.length) parts.push("best all-round balance of the four scores");
     return parts.join("; ");
@@ -350,7 +397,7 @@
     return "Rank " + rank + " of " + nFrames + " frames (score " + f.total + "/100). " + frameParts(f) + ".";
   }
 
-  /* ---------- Colour sampling (Matched / Duotone) ---------- */
+  /* ---------- Colour sampling (Matched) ---------- */
   function rgbToHsl(r, g, b) {
     r /= 255; g /= 255; b /= 255;
     var max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, h = 0, s = 0;
@@ -403,35 +450,6 @@
       sat: Math.round((best.sat / best.count) * 100) / 100
     };
   }
-  function duotoneTones(smallCanvas, sampled) {
-    var ctx = smallCanvas.getContext("2d");
-    var data;
-    try { data = ctx.getImageData(0, 0, smallCanvas.width, smallCanvas.height).data; }
-    catch (e) { return { dark: [20, 20, 20], light: [246, 241, 235] }; }
-    var r = 0, g = 0, b = 0, n = 0;
-    for (var i = 0; i < data.length; i += 16) { r += data[i]; g += data[i + 1]; b += data[i + 2]; n++; }
-    r /= n; g /= n; b /= n;
-    var dark = [Math.round(r * 0.28), Math.round(g * 0.28), Math.round(b * 0.28)];
-    var light;
-    if (sampled) {
-      light = sampled.rgb.map(function (c) { return Math.round(c + (255 - c) * 0.45); });
-    } else {
-      light = [246, 241, 235];
-    }
-    return { dark: dark, light: light };
-  }
-  function applyDuotone(ctx, dark, light) {
-    var img = ctx.getImageData(0, 0, W, H);
-    var d = img.data;
-    for (var i = 0; i < d.length; i += 4) {
-      var l = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
-      d[i] = dark[0] + (light[0] - dark[0]) * l;
-      d[i + 1] = dark[1] + (light[1] - dark[1]) * l;
-      d[i + 2] = dark[2] + (light[2] - dark[2]) * l;
-    }
-    ctx.putImageData(img, 0, 0);
-  }
-
   /* ---------- Text layout helpers ---------- */
   function wrapLines(ctx, fontId, size, text, maxW) {
     ctx.font = fontStr(fontId, size);
@@ -451,8 +469,8 @@
       var lineH = Math.round(size * 1.02);
       var totalH = lineH * lines.length + lineGap * (lines.length - 1);
       // A single long word is wider than maxW on its own line — wrapLines
-      // can't split it, so the width check must be explicit or the word
-      // overflows the panel (caught on Split: "SLEEP." clipped at 150px).
+      // can't break it, so the width check must be explicit or the word
+      // overflows the text zone.
       var widest = 0;
       ctx.font = fontStr(fontId, size);
       lines.forEach(function (ln) {
@@ -480,31 +498,19 @@
   }
   function bareWord(w) { return w.replace(/[^A-Za-z0-9’'-]/g, "").toUpperCase(); }
 
-  function drawLines(ctx, lines, x, y, size, fontId, lineH, lineGap, textCol, accent, hitSet, mode) {
+  function drawLines(ctx, lines, x, y, size, fontId, lineH, lineGap, textCol, accent, hitSet) {
     ctx.textBaseline = "top";
-    if (mode === "shadow") {
-      ctx.shadowColor = "rgba(0,0,0,0.65)";
-      ctx.shadowBlur = Math.round(size * 0.12);
-      ctx.shadowOffsetY = Math.round(size * 0.02);
-    }
     lines.forEach(function (line) {
       ctx.font = fontStr(fontId, size);
       var cx = x;
       line.split(" ").forEach(function (word) {
         var col = hitSet[bareWord(word)] ? accent : textCol;
-        if (mode === "outline") {
-          ctx.lineJoin = "round";
-          ctx.lineWidth = Math.max(6, Math.round(size * 0.075));
-          ctx.strokeStyle = "#000000";
-          ctx.strokeText(word, cx, y);
-        }
         ctx.fillStyle = col;
         ctx.fillText(word, cx, y);
         cx += ctx.measureText(word + " ").width;
       });
       y += lineH + lineGap;
     });
-    if (mode === "shadow") { ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; }
     return y;
   }
   function drawScrim(ctx, y0, blockH, scrim, alpha) {
@@ -519,19 +525,8 @@
     ctx.fillRect(0, top, W, bottom - top);
   }
   function layoutY0(layout, blockH) {
-    if (layout === "top") return BAND_TOP + 40;
-    if (layout === "center") return Math.round((BAND_TOP + BAND_BOTTOM - blockH) / 2);
+    // Headline bottom, always (v1/v2 system): face clear above the type.
     return BAND_BOTTOM - blockH - 60;
-  }
-  function splitNumber(headline) {
-    var m = headline.match(/\d[\d,]*(?:\.\d+)?\s?%?\+?/);
-    if (m) {
-      var num = m[0].trim();
-      var rest = headline.replace(m[0], " ").replace(/\s+/g, " ").trim();
-      return { num: num, rest: rest };
-    }
-    var words = headline.split(/\s+/).filter(Boolean);
-    return { num: words[0] || "", rest: words.slice(1).join(" ") };
   }
 
   /* ---------- Cover rendering ---------- */
@@ -548,37 +543,7 @@
     var vw = videoEl.videoWidth, vh = videoEl.videoHeight;
     var hitSet = hitSetOf(hitWord);
 
-    // --- Split: frame left, solid type panel right (own geometry) ---
-    if (treatment === "split") {
-      var PW = 486, FW = W - PW;
-      var scale = Math.max(FW / vw, H / vh);
-      var dw = vw * scale, dh = vh * scale;
-      ctx.save();
-      ctx.beginPath(); ctx.rect(0, 0, FW, H); ctx.clip();
-      ctx.drawImage(videoEl, (FW - dw) / 2, (H - dh) / 2, dw, dh);
-      ctx.restore();
-      ctx.fillStyle = "rgba(0,0,0,0.18)";
-      ctx.fillRect(0, 0, FW, H);
-      ctx.fillStyle = PANEL;
-      ctx.fillRect(FW, 0, PW, H);
-      ctx.fillStyle = RED;
-      ctx.fillRect(FW - 6, 0, 6, H);
-      var px = FW + 40, pw = PW - 80;
-      var fit = fitHeadline(ctx, fontId, headline, pw, 150, 6, 1100, 18);
-      var subSize = 0, subH = 0;
-      if (sub) { subSize = fitSubFont(ctx, subFontId, sub, pw); subH = subSize + 40; }
-      var blockH = fit.totalH + subH;
-      var y0 = Math.round((H - blockH) / 2);
-      drawLines(ctx, fit.lines, px, y0, fit.size, fontId, fit.lineH, 18, WHITE, RED, hitSet, "fill");
-      if (sub) {
-        ctx.font = fontStr(subFontId, subSize, true);
-        ctx.fillStyle = WHITE;
-        ctx.fillText(sub, px, y0 + fit.totalH + 40);
-      }
-      return { canvas: canvas, accent: RED, note: "Frame left, type panel right.", treatment: treatment, font: fontId, layout: "center" };
-    }
-
-    // --- Full-frame treatments ---
+    // --- Full-frame treatments (Classic / Matched / Desert only, v4) ---
     var scale2 = Math.max(W / vw, H / vh);
     var dw2 = vw * scale2, dh2 = vh * scale2;
     ctx.drawImage(videoEl, (W - dw2) / 2, (H - dh2) / 2, dw2, dh2);
@@ -604,7 +569,6 @@
     var meanLum = bandLum;
 
     var accent = RED, textCol = WHITE, scrim = [0, 0, 0], scrimAlpha = 0.65, note = "";
-    var mode = "fill", useScrim = true, headlineCap = 200;
     if (treatment === "matched") {
       var sampled = sampleAccent(small);
       if (sampled) {
@@ -623,65 +587,21 @@
         treatment = "classic";
         note = "Frame too bright for the light Desert look — Classic instead.";
       }
-    } else if (treatment === "outline") {
-      accent = RED; textCol = WHITE; useScrim = false; mode = "outline";
-      note = "White type, hard black outline, no scrim.";
-    } else if (treatment === "duotone") {
-      var tones = duotoneTones(small, sampleAccent(small));
-      applyDuotone(ctx, tones.dark, tones.light);
-      accent = RED; textCol = WHITE; scrim = tones.dark; scrimAlpha = 0.45;
-      note = "Two-tone grade: " + hexOf(tones.dark) + " → " + hexOf(tones.light) + " from this frame.";
-    } else if (treatment === "minimal") {
-      accent = RED; textCol = WHITE; useScrim = false; mode = "shadow"; headlineCap = 120;
-      note = "Small headline, no scrim.";
-    } else if (treatment === "bignumber") {
-      accent = RED; textCol = WHITE; scrim = [0, 0, 0]; scrimAlpha = 0.65;
-      note = "Stat rendered giant.";
     }
-    if (treatment === "classic") {
+    if (treatment === "classic" && !note) {
       accent = RED; textCol = WHITE; scrim = [0, 0, 0]; scrimAlpha = 0.65;
+      note = "Classic — white type, red hit, dark scrim.";
     }
 
     var subSize2 = 0, subH2 = 0;
     if (sub) { subSize2 = fitSubFont(ctx, subFontId, sub, TEXT_W); subH2 = subSize2 + 46; }
 
     var y0b, blockHb;
-    if (treatment === "bignumber") {
-      var parts = splitNumber(headline);
-      var numSize = 520;
-      while (numSize > 120) {
-        ctx.font = fontStr(fontId, numSize);
-        if (ctx.measureText(parts.num).width <= TEXT_W) break;
-        numSize -= 10;
-      }
-      var numH = Math.round(numSize * 1.0);
-      var restFit = parts.rest
-        ? fitHeadline(ctx, fontId, parts.rest, TEXT_W, 150, 3, 500, 24)
-        : { size: 150, lines: [], lineH: 153, totalH: 0 };
-      blockHb = numH + 24 + restFit.totalH + subH2;
-      y0b = layoutY0(layout, blockHb);
-      if (useScrim) drawScrim(ctx, y0b, blockHb, scrim, scrimAlpha);
-      ctx.font = fontStr(fontId, numSize);
-      ctx.textBaseline = "top";
-      ctx.fillStyle = hitSet[bareWord(parts.num)] ? accent : textCol;
-      ctx.fillText(parts.num, PAD_L, y0b);
-      var y = y0b + numH + 24;
-      if (parts.rest) {
-        y = drawLines(ctx, restFit.lines, PAD_L, y, restFit.size, fontId, restFit.lineH, 24, textCol, accent, hitSet, "fill");
-      }
-      if (sub) {
-        ctx.font = fontStr(subFontId, subSize2, true);
-        ctx.fillStyle = textCol;
-        ctx.fillText(sub, PAD_L, y + 10);
-      }
-      return { canvas: canvas, accent: accent, note: note, treatment: treatment, font: fontId, layout: layout };
-    }
-
-    var fit2 = fitHeadline(ctx, fontId, headline, TEXT_W, headlineCap, 4, BAND_BOTTOM - BAND_TOP - 200, 36);
+    var fit2 = fitHeadline(ctx, fontId, headline, TEXT_W, 200, 4, BAND_BOTTOM - BAND_TOP - 200, 36);
     blockHb = fit2.totalH + subH2;
     y0b = layoutY0(layout, blockHb);
-    if (useScrim) drawScrim(ctx, y0b, blockHb, scrim, scrimAlpha);
-    var yEnd = drawLines(ctx, fit2.lines, PAD_L, y0b, fit2.size, fontId, fit2.lineH, 36, textCol, accent, hitSet, mode);
+    drawScrim(ctx, y0b, blockHb, scrim, scrimAlpha);
+    var yEnd = drawLines(ctx, fit2.lines, PAD_L, y0b, fit2.size, fontId, fit2.lineH, 36, textCol, accent, hitSet);
     if (sub) {
       ctx.font = fontStr(subFontId, subSize2, true);
       ctx.fillStyle = textCol;
@@ -738,20 +658,15 @@
   }
 
   /* ---------- Auto-pick: treatment ---------- */
-  // Ranked list of all 8 treatments for this frame + headline, best first.
+  // Ranked list of the 3 treatments for this frame + headline, best first.
   // Each entry: {treatment, why}. Rules are priority-ordered; treatments no
-  // rule fires for are appended in a fixed fallback order.
+  // rule fires for are appended in a fixed fallback order. v4: ONLY
+  // Classic / Matched / Desert — the three Victor liked. Nothing else
+  // can ever be picked.
   function rankTreatments(feats, headline, hitWord) {
-    var hasNumber = /^\s*\d/.test(headline) || /^\d/.test(hitWord || "");
     var ranked = [];
     function add(t, why) {
       if (ranked.every(function (r) { return r.treatment !== t; })) ranked.push({ treatment: t, why: why });
-    }
-    if (hasNumber && feats.bandLum < 180) {
-      add("bignumber", "Your headline leads with a number, so Big Number goes giant.");
-    }
-    if (feats.landscape) {
-      add("split", "Wide clip — Split puts the frame left and the type in its own panel.");
     }
     if (feats.bandLum < 140) {
       add("desert", "Dark frame — the Desert palette reads clean here.");
@@ -759,24 +674,10 @@
     if (feats.accent && feats.accentSat >= 0.30) {
       add("matched", "Strong " + feats.accent.hex + " in the frame — Matched pulls it into the hit word.");
     }
-    if (feats.bandLum > 175) {
-      add("outline", "Bright, busy band behind the type — Outline reads without a heavy box.");
-    }
-    if (feats.edgeBottom < 0.02 && feats.subject >= 0.5) {
-      add("minimal", "Clean frame with clear space at the bottom — Minimal stays out of the way.");
-    }
-    if (feats.contrastStd >= 45 && !feats.accent) {
-      add("duotone", "Flat colour but strong light and shade — Duotone gives it a grade.");
-    }
     // Fallbacks, in order, so every treatment stays reachable.
     add("classic", "Balanced frame — Classic, your default system.");
     add("matched", "Matched pulls the frame's own colour into the hit word.");
     add("desert", "Desert palette — your carousel look.");
-    add("outline", "Outline reads on any frame, no box needed.");
-    add("duotone", "Duotone grades the frame to two tones.");
-    add("minimal", "Minimal keeps the type small and clean.");
-    add("bignumber", "Big Number puts the stat front and centre.");
-    add("split", "Split gives the type its own panel.");
     return ranked;
   }
   function pickTreatment(feats, headline, hitWord, avoid) {
@@ -790,21 +691,15 @@
 
   /* ---------- Auto-pick: font ---------- */
   // Every font is measured against the headline (how big it fits in
-  // 3 lines or fewer) plus a small affinity bonus for the treatment and
-  // the headline's shape. Biggest honest score wins.
+  // 3 lines or fewer) plus a small affinity bonus for the treatment.
+  // Biggest honest score wins.
   var FONT_AFFINITY = {
     classic:   { anton: 12 },
-    matched:   { oswald: 12 },
-    desert:    { fjalla: 12 },
-    outline:   { bebas: 14 },
-    duotone:   { russo: 14 },
-    minimal:   { fjalla: 10, barlow: 8 },
-    bignumber: { anton: 16 },
-    split:     { staatliches: 14 }
+    matched:   { russo: 10 },
+    desert:    { fjalla: 12 }
   };
   function pickFont(headline, treatment) {
     var measure = document.createElement("canvas").getContext("2d");
-    var words = wordsOf(headline).length;
     var best = null, bestScore = -1, maxSize = 0;
     FONT_IDS.forEach(function (id) {
       var fit = fitHeadline(measure, id, headline, TEXT_W, 200, 3, 2000, 36);
@@ -812,8 +707,6 @@
       var aff = FONT_AFFINITY[treatment] || {};
       if (aff[id]) bonus += aff[id];
       if (id === "anton") bonus += 5;                    // his system, small bias
-      if (words <= 2 && id === "teko") bonus += 12;     // short + punchy → tall condensed
-      if (words >= 6 && id === "barlow") bonus += 12;   // long headline → narrowest fit
       var score = fit.size + bonus;
       if (fit.size > maxSize) maxSize = fit.size;
       if (score > bestScore) {
@@ -831,31 +724,17 @@
   }
 
   /* ---------- Auto-pick: layout ---------- */
-  // Headline goes in the band with the least edge density (most empty
-  // space). Bottom is preferred on near-ties — face stays clear above
-  // the type, his established system. Top is penalised slightly: the
-  // face usually lives there.
+  // Headline bottom, always (v1/v2 system): the face stays clear above
+  // the type, and the dark scrim keeps it legible. No top/centre.
   function pickLayout(feats, treatment) {
-    if (treatment === "split") {
-      return { layout: "center", why: "Type panel — centred in it." };
-    }
-    var scored = [
-      { layout: "bottom", edge: feats.edgeBottom - 0.012 },
-      { layout: "center", edge: feats.edgeMid },
-      { layout: "top", edge: feats.edgeTop + 0.008 }
-    ];
-    scored.sort(function (a, b) { return a.edge - b.edge; });
-    var win = scored[0].layout;
-    var why = win === "bottom" ? "Headline bottom — the face stays clear above the type."
-      : win === "top" ? "Headline top — the bottom of this frame is busy."
-      : "Headline centre — top and bottom are both busy here.";
-    return { layout: win, why: why };
+    return { layout: "bottom", why: "Headline bottom — the face stays clear above the type." };
   }
 
   function buildReasonLine(c) {
-    return "Frame at " + c.t + "s scored " + c.score + "/100 — " + frameParts({ 
+    return "Frame at " + c.t + "s scored " + c.score + "/100 — " + frameParts({
       sharpnessVar: c.sharpnessVar, brightnessMean: c.brightnessMean, contrast: c.contrast,
-      subject: c.subject, nearSceneChange: c.nearSceneChange, flags: c.flags || []
+      subject: c.subject, bottomEdge: c.bottomEdge, midLapVar: c.midLapVar,
+      nearSceneChange: c.nearSceneChange, flags: c.flags || []
     }) + ". " + c.treatmentWhy + " " + c.fontWhy + " " + c.layoutWhy;
   }
 
@@ -944,6 +823,7 @@
         canvas: rendered.canvas, t: f.t, score: f.total,
         sharpnessVar: f.sharpnessVar, brightnessMean: f.brightnessMean,
         contrast: f.contrast, subject: f.subject,
+        bottomEdge: f.bottomEdge, midLapVar: f.midLapVar,
         nearSceneChange: f.nearSceneChange, flags: f.flags,
         reason: reasonFor(f, r + 1, frames.length),
         treatment: rendered.treatment, font: rendered.font, layout: rendered.layout,
