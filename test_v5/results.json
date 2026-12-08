@@ -1,0 +1,230 @@
+{
+  "log": {
+    "unit": {
+      "face_penalty": "all 7 synthetic cases + 3 applyFaceCheck cases pass",
+      "fonts": {
+        "Anton": true,
+        "Fjalla One": true,
+        "Russo One": true,
+        "Staatliches": true
+      }
+    },
+    "runs": {
+      "mixed-face": {
+        "headline": "44 BOOKS. 14 WERE WORTH IT.",
+        "reason": "Frame at 2.05s scored 89.8/100 \u2014 sharp (lap var 199.7); well exposed (mean 116.5); strong contrast; right after a scene change; clean bottom band; face clear above the type. Dark frame \u2014 the Desert palette reads clean here. Fjalla One fits it biggest (152px). Headline bottom \u2014 the face stays clear above the type.",
+        "covers": [
+          {
+            "t": 2.05,
+            "score": 89.8,
+            "treatment": "desert",
+            "font": "fjalla",
+            "faceCount": 1,
+            "faceInBand": false,
+            "facePenalty": 0
+          },
+          {
+            "t": 5.05,
+            "score": 86.9,
+            "treatment": "matched",
+            "font": "russo",
+            "faceCount": 1,
+            "faceInBand": false,
+            "facePenalty": 0
+          },
+          {
+            "t": 7.05,
+            "score": 54.9,
+            "treatment": "classic",
+            "font": "anton",
+            "faceCount": 1,
+            "faceInBand": true,
+            "facePenalty": 30
+          }
+        ],
+        "alts": [
+          "#2 \u00b7 MATCHED \u00b7 RUSSO ONE \u00b7 BOTTOM | Score 86.9/100 \u00b7 frame at 5.05s",
+          "#3 \u00b7 CLASSIC \u00b7 ANTON \u00b7 BOTTOM | Score 54.9/100 \u00b7 frame at 7.05s"
+        ],
+        "framesChecked": 10,
+        "framesTotal": 10,
+        "framesInBand": 4,
+        "avoidance": {
+          "bestT": 2.05,
+          "lowHalfFlagged": 4
+        }
+      },
+      "desk-44": {
+        "headline": "44 BOOKS. 14 WERE WORTH IT.",
+        "reason": "Frame at 2.05s scored 89.1/100 \u2014 sharp (lap var 188.1); well exposed (mean 116.6); strong contrast; right after a scene change; clean bottom band; face clear above the type. Dark frame \u2014 the Desert palette reads clean here. Fjalla One fits it biggest (152px). Headline bottom \u2014 the face stays clear above the type.",
+        "covers": [
+          {
+            "t": 2.05,
+            "score": 89.1,
+            "treatment": "desert",
+            "font": "fjalla",
+            "faceCount": 1,
+            "faceInBand": false,
+            "facePenalty": 0
+          },
+          {
+            "t": 8.05,
+            "score": 87.7,
+            "treatment": "matched",
+            "font": "russo",
+            "faceCount": 1,
+            "faceInBand": false,
+            "facePenalty": 0
+          },
+          {
+            "t": 23.05,
+            "score": 87.3,
+            "treatment": "classic",
+            "font": "anton",
+            "faceCount": 1,
+            "faceInBand": false,
+            "facePenalty": 0
+          }
+        ],
+        "alts": [
+          "#2 \u00b7 MATCHED \u00b7 RUSSO ONE \u00b7 BOTTOM | Score 87.7/100 \u00b7 frame at 8.05s",
+          "#3 \u00b7 CLASSIC \u00b7 ANTON \u00b7 BOTTOM | Score 87.3/100 \u00b7 frame at 23.05s"
+        ],
+        "framesChecked": 29,
+        "framesTotal": 29,
+        "framesInBand": 2
+      },
+      "desk-sleep": {
+        "headline": "I READ IN MY SLEEP.",
+        "reason": "Frame at 2.05s scored 89.1/100 \u2014 sharp (lap var 188.1); well exposed (mean 116.6); strong contrast; right after a scene change; clean bottom band; face clear above the type. Dark frame \u2014 the Desert palette reads clean here. Fjalla One fits it biggest (200px). Headline bottom \u2014 the face stays clear above the type.",
+        "covers": [
+          {
+            "t": 2.05,
+            "score": 89.1,
+            "treatment": "desert",
+            "font": "fjalla",
+            "faceCount": 1,
+            "faceInBand": false,
+            "facePenalty": 0
+          },
+          {
+            "t": 8.05,
+            "score": 87.7,
+            "treatment": "matched",
+            "font": "russo",
+            "faceCount": 1,
+            "faceInBand": false,
+            "facePenalty": 0
+          },
+          {
+            "t": 23.05,
+            "score": 87.3,
+            "treatment": "classic",
+            "font": "anton",
+            "faceCount": 1,
+            "faceInBand": false,
+            "facePenalty": 0
+          }
+        ],
+        "alts": [
+          "#2 \u00b7 MATCHED \u00b7 RUSSO ONE \u00b7 BOTTOM | Score 87.7/100 \u00b7 frame at 8.05s",
+          "#3 \u00b7 CLASSIC \u00b7 ANTON \u00b7 BOTTOM | Score 87.3/100 \u00b7 frame at 23.05s"
+        ],
+        "framesChecked": 29,
+        "framesTotal": 29,
+        "framesInBand": 2
+      },
+      "monte-44": {
+        "headline": "44 BOOKS. 14 WERE WORTH IT.",
+        "reason": "Frame at 22.05s scored 94.4/100 \u2014 sharp (lap var 574); well exposed (mean 139); strong contrast; strong centre subject; right after a scene change; no face in frame. Dark frame \u2014 the Desert palette reads clean here. Fjalla One fits it biggest (152px). Headline bottom \u2014 the face stays clear above the type.",
+        "covers": [
+          {
+            "t": 22.05,
+            "score": 94.4,
+            "treatment": "desert",
+            "font": "fjalla",
+            "faceCount": 0,
+            "faceInBand": false,
+            "facePenalty": 0
+          },
+          {
+            "t": 20.05,
+            "score": 93.9,
+            "treatment": "classic",
+            "font": "anton",
+            "faceCount": 3,
+            "faceInBand": false,
+            "facePenalty": 0
+          },
+          {
+            "t": 37.05,
+            "score": 93.3,
+            "treatment": "matched",
+            "font": "russo",
+            "faceCount": 1,
+            "faceInBand": false,
+            "facePenalty": 0
+          }
+        ],
+        "alts": [
+          "#2 \u00b7 CLASSIC \u00b7 ANTON \u00b7 BOTTOM | Score 93.9/100 \u00b7 frame at 20.05s",
+          "#3 \u00b7 MATCHED \u00b7 RUSSO ONE \u00b7 BOTTOM | Score 93.3/100 \u00b7 frame at 37.05s"
+        ],
+        "framesChecked": 117,
+        "framesTotal": 117,
+        "framesInBand": 10
+      },
+      "monte-secret": {
+        "headline": "MY SECRET TO READING SO MANY BOOKS",
+        "reason": "Frame at 22.05s scored 94.4/100 \u2014 sharp (lap var 574); well exposed (mean 139); strong contrast; strong centre subject; right after a scene change; no face in frame. Dark frame \u2014 the Desert palette reads clean here. Fjalla One fits it biggest (104px). Headline bottom \u2014 the face stays clear above the type.",
+        "covers": [
+          {
+            "t": 22.05,
+            "score": 94.4,
+            "treatment": "desert",
+            "font": "fjalla",
+            "faceCount": 0,
+            "faceInBand": false,
+            "facePenalty": 0
+          },
+          {
+            "t": 20.05,
+            "score": 93.9,
+            "treatment": "classic",
+            "font": "anton",
+            "faceCount": 3,
+            "faceInBand": false,
+            "facePenalty": 0
+          },
+          {
+            "t": 37.05,
+            "score": 93.3,
+            "treatment": "matched",
+            "font": "russo",
+            "faceCount": 1,
+            "faceInBand": false,
+            "facePenalty": 0
+          }
+        ],
+        "alts": [
+          "#2 \u00b7 CLASSIC \u00b7 ANTON \u00b7 BOTTOM | Score 93.9/100 \u00b7 frame at 20.05s",
+          "#3 \u00b7 MATCHED \u00b7 RUSSO ONE \u00b7 BOTTOM | Score 93.3/100 \u00b7 frame at 37.05s"
+        ],
+        "framesChecked": 117,
+        "framesTotal": 117,
+        "framesInBand": 10
+      },
+      "swap": {
+        "before": "Frame at 22.05s scored 94.4/100 \u2014 sharp (lap var 574); well exposed (mean 139); strong contrast; strong centre subject; right after a scene change; no face in frame. Dark frame \u2014 the Desert palette reads clean here. Fjalla One fits it biggest (104px). Headline bottom \u2014 the face stays clear above the type.",
+        "after": "Frame at 20.05s scored 93.9/100 \u2014 sharp (lap var 385.9); well exposed (mean 149.5); strong contrast; strong centre subject; right after a scene change; clean bottom band; face clear above the type. Balanced frame \u2014 Classic, your default system. Anton fits it biggest (104px). Headline bottom \u2014 the face stays clear above the type."
+      }
+    },
+    "phone": {
+      "scrollWidth": 390
+    },
+    "face": {
+      "backend": "webgl"
+    }
+  },
+  "errors": []
+}

@@ -1,4 +1,14 @@
-/* Cover Studio v4 — AUTO-BEST, restricted menu — @.vicreads
+/* Cover Studio v5 — AUTO-BEST, restricted menu + real face detection — @.vicreads
+ * v5 (Dec 8, 2026): real face detection (vladmandic/human, vendored in
+ * vendor/ + models/) — the auto-picker now knows where his face actually
+ * is, instead of the centre-subject proxy. Only face DETECTION runs
+ * (mesh/iris/emotion/body/hand all disabled), so the only model that
+ * loads is BlazeFace. The headline always sits at the bottom, so a face
+ * that reaches into the bottom band costs the frame 30 points — the best
+ * cover is face-clear. Frames with no face keep their score (a book
+ * held up with no visible face is still usable). All inference is
+ * on-device; the video still never uploads. If the library or model
+ * fails to load, the app keeps working exactly as v4 did.
  *
  * Client-side only. The video never leaves the device: frames are sampled
  * from a <video> element, scored on canvas, and covers are rendered on
@@ -49,6 +59,9 @@
  *     in 3 lines or fewer) plus a small affinity bonus for the treatment;
  *     biggest honest score wins.
  *   Layout — bottom, always. The face stays clear above the type.
+ *   Face — real BlazeFace detection on every sampled frame (v5). A face
+ *     reaching into the bottom band costs the frame 30 points, so the
+ *     best cover never has type over a face.
  */
 
 (function () {
@@ -97,6 +110,116 @@
     classic: "Classic", matched: "Matched", desert: "Desert"
   };
   var LAYOUTS = ["bottom"];
+
+  /* ---------- Real face detection (vladmandic/human, vendored) ----------
+     v5: the auto-picker knows where his face actually is. human.js is
+     vendored in vendor/ and the BlazeFace model in models/ — no CDN, no
+     API key, all inference on-device, video still never uploads. Only
+     face DETECTION runs (mesh/iris/emotion/body/hand/gesture all
+     disabled), so the only model that loads is blazeface (~620KB).
+     The headline always sits at the bottom, so a face that reaches into
+     the bottom band costs the frame 30 points — the best cover is
+     face-clear. Frames with no face keep their score. If the library or
+     the model fails to load, the app keeps working exactly as v4 did. */
+  var FACE_BAND_Y = 0.62;    // normalized frame height: a face bottom below here = in the headline band
+  var FACE_PENALTY = 30;
+  var faceLib = null, faceReady = false, faceFailed = false;
+  var FACE_CONFIG = {
+    backend: "webgl",
+    debug: false,
+    cacheSensitivity: 0,
+    modelBasePath: "models/",
+    filter: { enabled: false },
+    face: {
+      enabled: true,
+      detector: { maxDetected: 3, minConfidence: 0.25, rotation: false, skipFrames: 0, skipTime: 0 },
+      mesh: { enabled: false },
+      iris: { enabled: false },
+      description: { enabled: false },
+      emotion: { enabled: false },
+      antispoof: { enabled: false },
+      liveness: { enabled: false },
+      gear: { enabled: false },
+      ssrnet: { enabled: false }
+    },
+    body: { enabled: false },
+    hand: { enabled: false },
+    object: { enabled: false },
+    gesture: { enabled: false },
+    segmentation: { enabled: false }
+  };
+  async function initFaceDetect() {
+    if (faceReady) return true;
+    if (faceFailed) return false;
+    // The UMD bundle exposes a namespace object; the class is Human.Human.
+    var HumanClass = null;
+    if (typeof Human !== "undefined" && Human) {
+      HumanClass = typeof Human === "function" ? Human : Human.Human;
+    }
+    if (!HumanClass) { faceFailed = true; return false; }
+    var backends = ["webgl", "cpu"];
+    for (var i = 0; i < backends.length; i++) {
+      try {
+        var cfg = JSON.parse(JSON.stringify(FACE_CONFIG));
+        cfg.backend = backends[i];
+        faceLib = new HumanClass(cfg);
+        await faceLib.load();
+        faceReady = true;
+        return true;
+      } catch (e) {
+        faceLib = null;
+      }
+    }
+    faceFailed = true;
+    return false;
+  }
+  // Pure + testable: face boxes are NORMALIZED {x, y, w, h} (0-1 of the
+  // frame). A face whose bottom edge reaches into the headline band
+  // (below FACE_BAND_Y of the frame height) costs FACE_PENALTY points.
+  function faceBandPenalty(faceBoxes) {
+    var inBand = false, worst = 0;
+    (faceBoxes || []).forEach(function (b) {
+      var bottom = (b.y || 0) + (b.h || 0);
+      if (bottom > worst) worst = bottom;
+      if (bottom > FACE_BAND_Y) inBand = true;
+    });
+    return { penalty: inBand ? FACE_PENALTY : 0, inBand: inBand,
+      worstBottom: Math.round(worst * 1000) / 1000 };
+  }
+  // Detect faces on a canvas (the sampled frame). Returns normalized
+  // boxes, [] when no face, or null when detection failed / unavailable.
+  async function detectFaces(canvas, sw, sh) {
+    if (!faceReady || !faceLib) return null;
+    try {
+      var res = await faceLib.detect(canvas);
+      var faces = (res && res.face) || [];
+      return faces.map(function (f) {
+        var b = f.box || [0, 0, 0, 0];
+        return {
+          x: Math.round((b[0] / sw) * 1000) / 1000,
+          y: Math.round((b[1] / sh) * 1000) / 1000,
+          w: Math.round((b[2] / sw) * 1000) / 1000,
+          h: Math.round((b[3] / sh) * 1000) / 1000,
+          confidence: f.boxScore !== undefined ? Math.round(f.boxScore * 100) / 100 : null
+        };
+      });
+    } catch (e) {
+      return null;
+    }
+  }
+  // Attach face data to a scored frame record and apply the penalty.
+  // faceBoxes null = detection failed/unavailable: keep the v4 score
+  // untouched (graceful degradation). [] = no face: no penalty.
+  function applyFaceCheck(frameRec, faceBoxes) {
+    frameRec.face = faceBoxes;
+    frameRec.faceCount = faceBoxes ? faceBoxes.length : 0;
+    frameRec.faceChecked = faceBoxes !== null;
+    var p = faceBandPenalty(faceBoxes || []);
+    frameRec.faceInBand = p.inBand;
+    frameRec.facePenalty = p.penalty;
+    if (p.penalty) frameRec.total = Math.max(0, Math.round((frameRec.total - p.penalty) * 10) / 10);
+    return frameRec;
+  }
 
   var state = {
     file: null, videoURL: null, duration: 0, vw: 0, vh: 0, landscape: false,
@@ -389,6 +512,13 @@
     if (f.nearSceneChange) parts.push("right after a scene change");
     if (f.bottomEdge !== undefined && f.bottomEdge < 0.02) parts.push("clean bottom band");
     if (f.midLapVar !== undefined && f.midLapVar > 1000) parts.push("text-heavy mid band");
+    if (f.faceChecked) {
+      if (f.faceCount > 0 && !f.faceInBand) parts.push("face clear above the type");
+      else if (f.faceCount > 0 && f.faceInBand) parts.push("face low in frame — penalised " + (f.facePenalty || 0) + "pts");
+      else parts.push("no face in frame");
+    } else if (f.faceChecked === false) {
+      parts.push("face check unavailable");
+    }
     if (f.flags.length) parts.push("flags: " + f.flags.join(", "));
     if (!parts.length) parts.push("best all-round balance of the four scores");
     return parts.join("; ");
@@ -734,7 +864,9 @@
     return "Frame at " + c.t + "s scored " + c.score + "/100 — " + frameParts({
       sharpnessVar: c.sharpnessVar, brightnessMean: c.brightnessMean, contrast: c.contrast,
       subject: c.subject, bottomEdge: c.bottomEdge, midLapVar: c.midLapVar,
-      nearSceneChange: c.nearSceneChange, flags: c.flags || []
+      nearSceneChange: c.nearSceneChange, flags: c.flags || [],
+      faceChecked: c.faceChecked, faceCount: c.faceCount,
+      faceInBand: c.faceInBand, facePenalty: c.facePenalty
     }) + ". " + c.treatmentWhy + " " + c.fontWhy + " " + c.layoutWhy;
   }
 
@@ -769,6 +901,8 @@
 
     await loadFonts();
     await waitForData();
+    setProgress(5, "Loading face check…");
+    await initFaceDetect();
 
     // Sample 1 fps, cap 120 frames.
     var fps = 1;
@@ -793,8 +927,13 @@
       sctx.drawImage(videoEl, 0, 0, sw, sh);
       var imgData = sctx.getImageData(0, 0, sw, sh);
       var gray = grayFromImageData(imgData.data, sw, sh);
-      frames.push(scoreFrame(gray, sw, sh, prevGray, t));
+      var scored = scoreFrame(gray, sw, sh, prevGray, t);
       prevGray = gray;
+      // Real face check (v5): run BlazeFace on the sampled frame and
+      // penalise frames whose face reaches into the headline band.
+      var faces = await detectFaces(small, sw, sh);
+      applyFaceCheck(scored, faces);
+      frames.push(scored);
       setProgress(10 + Math.round(50 * (i + 1) / nFrames),
         "Scanning your video… frame " + (i + 1) + "/" + nFrames);
       await new Promise(function (r) { setTimeout(r, 0); });
@@ -825,6 +964,8 @@
         contrast: f.contrast, subject: f.subject,
         bottomEdge: f.bottomEdge, midLapVar: f.midLapVar,
         nearSceneChange: f.nearSceneChange, flags: f.flags,
+        face: f.face, faceCount: f.faceCount, faceChecked: f.faceChecked,
+        faceInBand: f.faceInBand, facePenalty: f.facePenalty,
         reason: reasonFor(f, r + 1, frames.length),
         treatment: rendered.treatment, font: rendered.font, layout: rendered.layout,
         accent: rendered.accent, note: rendered.note,
@@ -843,7 +984,8 @@
     var best = state.covers[0];
     resultsNote.textContent = "Scanned " + state.frames.length + " frames from a " +
       fmtDuration(state.duration) + " clip. The app picked the sharpest frame and the " +
-      "treatment, font and layout that suit it — two alternates below if you want to swap.";
+      "treatment, font and layout that suit it — two alternates below if you want to swap." +
+      (faceFailed ? " Face check was unavailable for this run, so covers were picked on image quality only." : "");
     bestCoverEl.innerHTML = "";
     var img = document.createElement("img");
     img.alt = "Best cover — " + best.treatment + ", " + best.font + ", " + best.layout + ", score " + best.score;
@@ -939,6 +1081,16 @@
     FONTS: FONTS,
     STYLES: STYLES,
     LAYOUTS: LAYOUTS,
+    FACE_BAND_Y: FACE_BAND_Y,
+    FACE_PENALTY: FACE_PENALTY,
+    faceState: function () { return { ready: faceReady, failed: faceFailed }; },
+    faceBackend: function () {
+      try { return faceLib ? faceLib.tf.getBackend() : null; } catch (e) { return null; }
+    },
+    initFaceDetect: initFaceDetect,
+    faceBandPenalty: faceBandPenalty,
+    applyFaceCheck: applyFaceCheck,
+    detectFaces: detectFaces,
     scoreFrame: scoreFrame,
     pickFinalists: pickFinalists,
     sampleAccent: sampleAccent,
